@@ -1,0 +1,27 @@
+type: object
+properties:
+  events:
+    type: array
+    items:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Event identifier.
+        type:
+          type: string
+          description: Event category.
+        created_at:
+          type: string
+          format: date-time
+          description: Event creation timestamp.
+      required:
+        - id
+        - type
+        - created_at
+  next_cursor:
+    type: string
+    nullable: true
+    description: Cursor for the next page of results.
+required:
+  - events

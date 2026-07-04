@@ -3,7 +3,7 @@ info:
   title: OpenAPI Sample Library
   version: "1.0.0"
   description: >
-    Documentation for multiple APIs (GitHub, Jira, Notion, Slack, Stripe).
+    Documentation for multiple APIs (GitHub, Jira, Notion, Slack, Stripe, Xquik).
     This specification is split into multiple files for maintainability.
   license:
       name: MIT
@@ -19,6 +19,8 @@ servers:
     description: Slack API server
   - url: https://api.stripe.com
     description: Stripe API server
+  - url: https://xquik.com
+    description: Xquik API server
 
 security:
   - BearerAuth: []
@@ -29,6 +31,10 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    XquikApiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
 
   parameters:
     owner:
@@ -41,7 +47,11 @@ components:
   schemas:
     GitHubUser:
       $ref: './components/github/schemas/schema_github.yaml'
+    XquikEventList:
+      $ref: './components/xquik/schemas/event-list-response.yaml'
 
 paths:
   /repos/{owner}/{repo}/issues/{issue_number}:
     $ref: "apis/github/github-api.yaml"
+  /api/v1/events:
+    $ref: "apis/xquik/xquik-api.yaml"
