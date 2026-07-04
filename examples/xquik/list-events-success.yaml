@@ -1,0 +1,7 @@
+summary: Example response listing Xquik events
+value:
+  events:
+    - id: evt_01jz0000000000000000000000
+      type: api.request.completed
+      created_at: "2026-01-15T12:30:00Z"
+  next_cursor: null

@@ -1,0 +1,11 @@
+type: object
+properties:
+  error:
+    type: string
+    description: Machine-readable error code.
+  message:
+    type: string
+    description: Human-readable error message.
+required:
+  - error
+  - message

@@ -1,0 +1,26 @@
+get:
+  summary: List Xquik events
+  description: Retrieve recent API event activity for the authenticated Xquik workspace.
+  operationId: listXquikEvents
+  tags:
+    - XquikEvents
+  security:
+    - XquikApiKey: []
+  parameters:
+    - $ref: ../../components/xquik/parameters/limit.yaml
+  responses:
+    "200":
+      description: Event activity returned successfully.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/xquik/schemas/event-list-response.yaml
+          examples:
+            listEventsSuccess:
+              $ref: ../../examples/xquik/list-events-success.yaml
+    "401":
+      description: API key missing or invalid.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/xquik/schemas/error.yaml
