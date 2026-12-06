@@ -1,0 +1,28 @@
+type: object
+required:
+  - id
+  - status
+  - outputs
+properties:
+  id:
+    type: string
+    format: uuid
+  status:
+    type: string
+    enum:
+      - queued
+      - submitting
+      - running
+      - succeeded
+      - failed
+      - needs_review
+  outputs:
+    type: array
+    items:
+      type: string
+      format: uri
+  billed_usd:
+    type: string
+    nullable: true
+    description: Verified USD amount where available. Null means settlement is unknown.
+    pattern: '^\d+\.\d{6}$'

@@ -3,7 +3,7 @@ info:
   title: OpenAPI Sample Library
   version: "1.0.0"
   description: >
-    Documentation for multiple APIs (GitHub, Jira, Notion, Slack, Stripe).
+    Documentation for multiple APIs (GitHub, Jira, Notion, Slack, Stripe, Giky).
     This specification is split into multiple files for maintainability.
   license:
       name: MIT
@@ -29,6 +29,10 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    GikyBearerAuth:
+      type: http
+      scheme: bearer
+      description: API key from the Giky API Keys workspace.
 
   parameters:
     owner:
@@ -45,3 +49,7 @@ components:
 paths:
   /repos/{owner}/{repo}/issues/{issue_number}:
     $ref: "apis/github/github-api.yaml"
+  /api/catalog:
+    $ref: "apis/giky/catalog.yaml"
+  /v1/tasks/{id}:
+    $ref: "apis/giky/task.yaml"
