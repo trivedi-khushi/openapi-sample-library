@@ -1,0 +1,41 @@
+servers:
+  - url: https://gikyapi.com
+    description: Giky API
+parameters:
+  - in: path
+    name: id
+    required: true
+    schema:
+      type: string
+      format: uuid
+get:
+  summary: Retrieve an existing video task
+  description: Use the ID of an existing task. Keep polling that ID when it needs review.
+  operationId: readGikyTask
+  tags:
+    - Giky API
+  security:
+    - GikyBearerAuth: []
+  externalDocs:
+    description: Published Giky API contract
+    url: https://gikyapi.com/openapi.json
+  responses:
+    "200":
+      description: Current task projection. The example shows an unresolved task.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/giky/schemas/task.yaml
+          example:
+            id: 10369f56-ab38-437d-a8e6-a43eeff57932
+            status: needs_review
+            outputs: []
+            billed_usd: null
+    "401":
+      description: Missing or invalid authentication.
+    "404":
+      description: No task with this ID is visible to the caller.
+    "429":
+      description: Too many requests.
+    "503":
+      description: Task lookup temporarily unavailable.

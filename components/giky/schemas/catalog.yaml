@@ -1,0 +1,25 @@
+type: object
+required:
+  - models
+properties:
+  models:
+    type: array
+    items:
+      type: object
+      required:
+        - slug
+        - kind
+      properties:
+        slug:
+          type: string
+          description: Exact provider model ID.
+        kind:
+          type: string
+          description: Media family as published in the catalog.
+        generationAvailable:
+          type: boolean
+          description: Whether the catalog reports generation availability.
+        parameters:
+          type: object
+          description: Input schema by supported operation.
+          additionalProperties: true

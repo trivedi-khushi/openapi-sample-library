@@ -1,0 +1,22 @@
+servers:
+  - url: https://gikyapi.com
+    description: Giky API
+get:
+  summary: Read the public model catalog
+  description: Check model options and published prices before submitting a separate paid task.
+  operationId: readGikyModelCatalog
+  tags:
+    - Giky API
+  security: []
+  externalDocs:
+    description: Giky API documentation
+    url: https://gikyapi.com/docs/
+  responses:
+    "200":
+      description: Current model catalog. Only key fields are modeled in this example.
+      content:
+        application/json:
+          schema:
+            $ref: ../../components/giky/schemas/catalog.yaml
+    "503":
+      description: Catalog temporarily unavailable.

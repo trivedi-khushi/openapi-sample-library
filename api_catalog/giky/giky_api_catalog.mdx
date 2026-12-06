@@ -1,0 +1,16 @@
+---
+title: Giky API read-only example endpoints
+---
+
+# Giky API
+
+| Method | Endpoint | What it demonstrates | Authentication |
+| ------ | -------- | -------------------- | -------------- |
+| GET | /api/catalog | Read model identifiers, operation options, and published prices | None |
+| GET | /v1/tasks/{id} | Inspect the state and output of an existing task | Bearer API key |
+
+These examples use path-level servers to keep Giky requests on its own host in a multi-API spec. The catalog explicitly overrides the root authentication setting, while the task lookup uses its own Bearer API key scheme.
+
+The task record in the sample is synthetic. The needs_review state leaves the result unresolved, and a null bill means there is no confirmed settlement. Creating a task is a separate, billed operation.
+
+[Official documentation](https://gikyapi.com/docs/) · [Full OpenAPI document](https://gikyapi.com/openapi.json)
